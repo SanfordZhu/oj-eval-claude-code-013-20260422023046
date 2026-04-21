@@ -82,6 +82,13 @@ class ACMOJClient:
             print(f"✅ Submission ID {submission_id} saved to {self.submission_log_file}")
         except Exception as e:
             print(f"⚠️ Warning: Failed to save submission ID: {e}")
+    def submit_code(self, problem_id: int, language: str, code_text: str):
+        data = {"language": language, "code": code_text}
+        result = self._make_request("POST", f"/problem/{problem_id}/submit", data=data)
+        if result and "id" in result:
+            self._save_submission_id(result["id"])
+        return result
+
 
     def submit_git(self, problem_id: int, git_url: str) -> Optional[Dict]:
         data = {"language": "git", "code": git_url}
